@@ -1,0 +1,853 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #1b0536 0%, #3b0764 45%, #1e1b4b 100%);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* ==================== AMBIENT FLOATING BACKGROUND ORBS ==================== */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.32;
+  z-index: 0;
+  pointer-events: none;
+  animation: floatOrb 10s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 340px;
+  height: 340px;
+  background: #00f5d4;
+  top: -80px;
+  left: -80px;
+}
+
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  background: #a855f7;
+  bottom: -100px;
+  right: -80px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 260px;
+  height: 260px;
+  background: rgb(255, 230, 0);
+  top: 45%;
+  left: 50%;
+  opacity: 0.14;
+  animation-duration: 14s;
+}
+
+@keyframes floatOrb {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.15); }
+}
+
+/* ==================== TOP NAVIGATION BAR ==================== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.4rem 5%;
+  background: rgba(11, 11, 34, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+  background: rgb(255, 230, 0);
+  color: #000016;
+  border-color: rgb(255, 230, 0);
+  transform: translateX(-4px);
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.quick-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 50px;
+  background: rgba(79, 70, 229, 0.28);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  color: #e0e7ff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.quick-links a:hover {
+  background: rgb(255, 230, 0);
+  color: #000016;
+  border-color: rgb(255, 230, 0);
+  transform: translateY(-2px);
+}
+
+/* ==================== HERO BANNER ==================== */
+.hero-banner {
+  position: relative;
+  z-index: 1;
+  max-width: 1150px;
+  width: 92%;
+  margin: 3rem auto 2rem;
+  padding: 3rem;
+  background: rgba(0, 0, 22, 0.82);
+  border: 1.5px solid rgba(255, 230, 0, 0.4);
+  border-radius: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.6rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+.hero-avatar-ring {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(from 0deg, #00f5d4, rgb(255, 230, 0), #a855f7, #00f5d4);
+  flex-shrink: 0;
+  animation: pulseGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0%   { box-shadow: 0 0 18px rgba(0, 245, 212, 0.35); transform: scale(1); }
+  100% { box-shadow: 0 0 36px rgba(255, 230, 0, 0.65); transform: scale(1.03); }
+}
+
+.hero-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0b0b22;
+  display: block;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #00f5d4;
+  background: rgba(0, 245, 212, 0.14);
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  padding: 0.35rem 1.2rem;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+.hero-text h1 {
+  font-size: 3.1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.hero-text h1 span {
+  color: rgb(255, 230, 0);
+}
+
+.hero-text p {
+  font-size: 1.4rem;
+  color: #d1d5db;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 0.7rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  transition: all 0.25s ease;
+}
+
+.hero-cta.primary {
+  background: #4f46e5;
+  border-color: #6366f1;
+}
+
+.hero-cta:hover {
+  background: rgb(255, 230, 0);
+  color: #000016;
+  border-color: rgb(255, 230, 0);
+  transform: translateY(-2px);
+}
+
+/* ==================== SECTION HEADINGS ==================== */
+.section-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1150px;
+  width: 92%;
+  margin: 4.5rem auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading {
+  font-size: 2.9rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-heading i,
+.section-heading span {
+  color: rgb(255, 230, 0);
+}
+
+.section-sub {
+  font-size: 1.4rem;
+  color: #cbd5e1;
+}
+
+/* ==================== ANIMATED LIFE JOURNEY SHOWCASE ==================== */
+.journey-stage {
+  background: rgba(0, 0, 22, 0.88);
+  border: 1.5px solid rgba(0, 245, 212, 0.45);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+.journey-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.9rem;
+  border-radius: 50px;
+  border: none;
+  background: rgb(255, 230, 0);
+  color: #000016;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 230, 0, 0.35);
+  transition: transform 0.2s ease, background 0.25s ease;
+}
+
+.play-btn:hover {
+  transform: scale(1.05);
+  background: #00f5d4;
+}
+
+.step-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.step-nav button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.step-nav button:hover {
+  background: rgb(255, 230, 0);
+  color: #000016;
+  transform: scale(1.08);
+}
+
+.step-indicator {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #00f5d4;
+}
+
+/* Progress Bar */
+.journey-progress-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 2.2rem;
+}
+
+.journey-progress-fill {
+  height: 100%;
+  width: 14.28%;
+  background: linear-gradient(90deg, #00f5d4, rgb(255, 230, 0));
+  border-radius: 10px;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Active Milestone Display */
+.milestone-display {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2.4rem;
+  align-items: center;
+  animation: stageReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stageReveal {
+  from {
+    opacity: 0;
+    transform: translateX(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.milestone-visual {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 230, 0, 0.5);
+  background: #07071a;
+}
+
+/* Slow Ken Burns Cinematic Zoom on Milestone Photo */
+.milestone-visual img.ken-burns {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurnsZoom 8s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurnsZoom {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.visual-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.3rem;
+  background: linear-gradient(to top, rgba(0, 0, 15, 0.94), transparent);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #34d399;
+}
+
+.visual-overlay i {
+  margin-right: 0.45rem;
+}
+
+.milestone-year-badge {
+  display: inline-block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000016;
+  background: rgb(255, 230, 0);
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.milestone-info h3 {
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+
+.milestone-info h4 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #00f5d4;
+  margin-bottom: 1rem;
+}
+
+.milestone-info p {
+  font-size: 1.35rem;
+  color: #d1d5db;
+  line-height: 1.7;
+  margin-bottom: 1.3rem;
+}
+
+.milestone-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.milestone-highlights span {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #e0e7ff;
+  background: rgba(79, 70, 229, 0.32);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+}
+
+/* Chapter Pills */
+.milestone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.m-pill {
+  padding: 0.65rem 1.35rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.m-pill.active,
+.m-pill:hover {
+  background: #4f46e5;
+  color: #fff;
+  border-color: rgb(255, 230, 0);
+  transform: translateY(-2px);
+}
+
+/* ==================== PHOTO GALLERY ==================== */
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 2.4rem;
+}
+
+.g-filter-btn {
+  padding: 0.75rem 1.7rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 22, 0.75);
+  color: #e5e7eb;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.g-filter-btn.active,
+.g-filter-btn:hover {
+  background: rgb(255, 230, 0);
+  color: #000016;
+  border-color: rgb(255, 230, 0);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: rgba(0, 0, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-7px);
+  border-color: rgb(255, 230, 0);
+  box-shadow: 0 12px 28px rgba(0, 245, 212, 0.28);
+}
+
+.g-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+}
+
+.g-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.gallery-card:hover .g-img-wrap img {
+  transform: scale(1.08);
+}
+
+/* Always-Visible Eye Icon Badge on Top-Right */
+.zoom-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 22, 0.85);
+  border: 1.5px solid rgb(255, 230, 0);
+  color: rgb(255, 230, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: all 0.25s ease;
+}
+
+.gallery-card:hover .zoom-hint {
+  background: rgb(255, 230, 0);
+  color: #000016;
+  transform: scale(1.1);
+}
+
+.gallery-caption {
+  padding: 1.4rem 1.5rem;
+}
+
+.gallery-caption span {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #00f5d4;
+  margin-bottom: 0.3rem;
+}
+
+.gallery-caption h4 {
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+
+.gallery-caption p {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+/* ==================== HABITS & PERSONAL INTERESTS ==================== */
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.8rem;
+}
+
+.habit-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 0, 22, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.1rem;
+  padding: 2rem;
+  transition: transform 0.35s ease, border-color 0.3s ease;
+}
+
+/* Light Shimmer Sweep on Hover */
+.habit-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+}
+
+.habit-card:hover::before {
+  left: 140%;
+}
+
+.habit-card:hover {
+  transform: translateY(-6px);
+  border-color: #00f5d4;
+}
+
+.habit-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(79, 70, 229, 0.3);
+  border: 1px solid rgba(129, 140, 248, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.habit-card:hover .habit-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.habit-icon i {
+  font-size: 2rem;
+  color: rgb(255, 230, 0);
+}
+
+.habit-card h3 {
+  font-size: 1.65rem;
+  color: #fff;
+  margin-bottom: 0.6rem;
+}
+
+.habit-card p {
+  font-size: 1.25rem;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.sub-category-title {
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #00f5d4;
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.sub-category-title i {
+  color: rgb(255, 230, 0);
+}
+
+
+/* ==================== FULL-SCREEN LIGHTBOX MODAL ==================== */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 15, 0.93);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-inner {
+  max-width: 840px;
+  width: 100%;
+  background: #0b0b22;
+  border: 1.5px solid rgb(255, 230, 0);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  text-align: center;
+  animation: stageReveal 0.3s ease;
+}
+
+.lightbox-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.8rem;
+  background: rgba(87, 5, 158, 0.7);
+}
+
+.lightbox-top h3 {
+  font-size: 1.65rem;
+  color: rgb(255, 230, 0);
+}
+
+.lightbox-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #dc2626;
+  color: #fff;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: rgb(255, 230, 0);
+  color: #000016;
+}
+
+.lightbox-stage {
+  position: relative;
+  background: #050510;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 230, 0, 0.6);
+  background: rgba(0, 0, 22, 0.82);
+  color: #fff;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lb-arrow.prev { left: 14px; }
+.lb-arrow.next { right: 14px; }
+
+.lb-arrow:hover {
+  background: rgb(255, 230, 0);
+  color: #000016;
+}
+
+.lightbox-desc {
+  padding: 1.3rem 1.8rem;
+  font-size: 1.3rem;
+  color: #e5e7eb;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2.5rem 5%;
+  background: rgba(0, 0, 22, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.3rem;
+  color: #cbd5e1;
+}
+
+footer span {
+  color: rgb(255, 230, 0);
+}
+
+footer a {
+  color: #00f5d4;
+  text-decoration: none;
+  margin: 0 0.4rem;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+  .milestone-display {
+    grid-template-columns: 1fr;
+  }
+  .milestone-visual {
+    height: 220px;
+  }
+  .hero-text h1 {
+    font-size: 2.4rem;
+  }
+}

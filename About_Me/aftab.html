@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aftab Yaragatti | Personal Journey, Gallery &amp; Interests</title>
+  <link id="favicon" rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-png">
+  
+  <!-- Complete Working CDN Links for Fonts, Icons & Scroll Animations -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Favicon -->
+    <link id='favicon' rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-png">
+  <link rel="stylesheet" href="./aftab_style.css">
+</head>
+<body>
+
+  <!-- Animated Ambient Background Glow -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Top Navigation & Quick Portfolio Links -->
+  <nav class="top-nav">
+    <a href="../index.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i>
+      <span>Back to Main Portfolio</span>
+    </a>
+    <div class="quick-links">
+      <a href="../index.html#about"><i class="fas fa-user"></i> About Me</a>
+      <a href="../project/project_index.html"><i class="fas fa-laptop-code"></i> My Projects</a>
+      <a href="../experience/experience_index.html"><i class="fas fa-briefcase"></i> My Experience</a>
+      <a href="../certificate/certificate_index.html"><i class="fas fa-certificate"></i> My Certificates</a>
+    </div>
+  </nav>
+
+  <!-- Hero Intro Banner -->
+  <header class="hero-banner" data-aos="zoom-in-up" data-aos-duration="800">
+    <div class="hero-avatar-ring">
+      <img src="../assets/images/profile2.jpg" alt="Aftab Yaragatti">
+    </div>
+    <div class="hero-text">
+      <span class="hero-badge"><i class="fas fa-wand-magic-sparkles"></i> Beyond The Resume</span>
+      <h1>The Journey of <span>Aftab Yaragatti</span></h1>
+      <p>From my birth in Kolhapur Maharashtra to graduating in Computer Science Engineering from Hirasugar Institute of Technology Nidasoshi Belagavi Karnataka, presenting technical skills, building Data Analytics solutions in Bangalore, and mastering new concepts every day.</p>
+      <div class="hero-cta-row">
+        <a href="#journey" class="hero-cta primary"><i class="fas fa-play-circle"></i> Interactive Journey</a>
+        <a href="#gallery" class="hero-cta"><i class="fas fa-images"></i> Photo Gallery</a>
+        <a href="#habits" class="hero-cta"><i class="fas fa-compass"></i> Habits &amp; Interests</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ANIMATED LIFE & CAREER JOURNEY SHOWCASE ==================== -->
+  <section class="section-wrap" id="journey" data-aos="fade-up">
+    <div class="section-header">
+      <h2 class="section-heading"><i class="fas fa-route"></i> Animated Life <span>Journey</span></h2>
+      <p class="section-sub">Press <strong>Auto-Play Story</strong> or step through every chapter from <strong>2 Oct 2004</strong> to <strong>Present</strong>.</p>
+    </div>
+
+    <div class="journey-stage">
+      <!-- Top Playback Controls -->
+      <div class="journey-controls">
+        <button type="button" class="play-btn" id="autoPlayBtn" onclick="toggleAutoPlay()">
+          <i class="fas fa-play" id="playIcon"></i>
+          <span id="playText">Auto-Play Story</span>
+        </button>
+
+        <div class="step-nav">
+          <button type="button" onclick="prevMilestone()" title="Previous Chapter" aria-label="Previous Milestone">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <span class="step-indicator" id="stepIndicator">Chapter 1 / 7</span>
+          <button type="button" onclick="nextMilestone()" title="Next Chapter" aria-label="Next Milestone">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated Progress Bar -->
+      <div class="journey-progress-track">
+        <div class="journey-progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Active Animated Milestone Stage -->
+      <div class="milestone-display" id="milestoneCard">
+        <div class="milestone-visual">
+          <img id="mImg" class="ken-burns" src="./assets/images/hero1.png" alt="Milestone Photo">
+          <div class="visual-overlay">
+            <span id="mLocationTag"><i class="fas fa-map-marker-alt"></i> Kolhapur, Maharashtra</span>
+          </div>
+        </div>
+
+        <div class="milestone-info">
+          <span class="milestone-year-badge" id="mYear">2 October 2004</span>
+          <h3 id="mTitle">Born in Kolhapur</h3>
+          <h4 id="mSub">The Beginning of My Story</h4>
+          <p id="mDesc">Born on 2nd October 2004 in Kolhapur, Maharashtra—growing up with strong values, curiosity, and determination.</p>
+          <div class="milestone-highlights" id="mHighlights"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline Chapter Pills -->
+      <div class="milestone-pills" id="milestonePills"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PHOTO GALLERY ==================== -->
+  <section class="section-wrap" id="gallery" data-aos="fade-up">
+    <div class="section-header">
+      <h2 class="section-heading"><i class="fas fa-camera-retro"></i> Moments &amp; <span>Gallery</span></h2>
+      <p class="section-sub">Click any card to view full screen — Graduation memories, topper awards, internship selections, speeches, and cultural milestones.</p>
+    </div>
+
+    <div class="gallery-filters">
+      <button type="button" class="g-filter-btn active" onclick="filterGallery('all', this)">All Photos (10)</button>
+      <button type="button" class="g-filter-btn" onclick="filterGallery('graduation', this)">Graduation</button>
+      <button type="button" class="g-filter-btn" onclick="filterGallery('awards', this)">Awards &amp; Selections</button>
+      <button type="button" class="g-filter-btn" onclick="filterGallery('speech', this)">Speech &amp; Presentations</button>
+      <button type="button" class="g-filter-btn" onclick="filterGallery('cultural', this)">Cultural Activities</button>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- 1. Graduation Group Frame Photo -->
+      <div class="gallery-card" data-cat="graduation" onclick="openLightbox(this)" data-aos="flip-left">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/graduation2.jpeg" onerror="this.src='./assets/images/educat/college.jpg'" alt="Graduation Group Frame Photo">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Graduation • 2022–2026</span>
+          <h4>Graduation Group Frame with Classmates &amp; Faculty</h4>
+          <p>Memorable group portrait capturing four years of teamwork, friendship, and academic milestones.</p>
+        </div>
+      </div>
+
+      <!-- 2. Graduation Day (2022–2026) -->
+      <div class="gallery-card" data-cat="graduation" onclick="openLightbox(this)" data-aos="flip-left" data-aos-delay="100">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/graduation.jpeg" onerror="this.src='./assets/images/profile2.png'" alt="Graduation Day 2022-2026">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Graduation • 2022–2026</span>
+          <h4>Graduation Day (Batch 2022–2026)</h4>
+          <p>Celebrating the completion of my B.E. Computer Science &amp; Engineering degree at HSIT Nidasoshi, Belagavi.</p>
+        </div>
+      </div>
+
+      <!-- 3. 5th and 6th Semester Topper Award -->
+      <div class="gallery-card" data-cat="awards" onclick="openLightbox(this)" data-aos="flip-left" data-aos-delay="200">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/topper.jpeg" onerror="this.src='./assets/images/educat/college.jpg'" alt="5th and 6th Semester Topper Award">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Academic Award</span>
+          <h4>5th &amp; 6th Semester Topper Award</h4>
+          <p>Recognized for consistent academic excellence by topping both the 5th and 6th Semesters in B.E. CSE.</p>
+        </div>
+      </div>
+
+      <!-- 4. 2nd Time Incubation Selection at QSpiders, Basavanagudi, Bengaluru -->
+      <div class="gallery-card" data-cat="awards" onclick="openLightbox(this)" data-aos="flip-left">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/incubation_qspider.jpeg" onerror="this.src='./assets/images/projects/P3-101.png'" alt="QSpiders Incubation Selection">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Internship Selection</span>
+          <h4>2nd Incubation Selection — QSpiders, Basavanagudi</h4>
+          <p>Selected a second time as an incubation intern at QSpiders, Basavanagudi, Bengaluru for Data Analytics &amp; BI.</p>
+        </div>
+      </div>
+
+      <!-- 5. Incubation Selection at Dextris Pvt Ltd, BTM Layout, Bengaluru -->
+      <div class="gallery-card" data-cat="awards" onclick="openLightbox(this)" data-aos="flip-left" data-aos-delay="100">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/incubation_dextris.jpeg" onerror="this.src='./assets/images/hero1.jpg'" alt="Dextris Incubation Selection">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Internship Selection</span>
+          <h4>Selected as Incubation Student — Dextris Pvt. Ltd.</h4>
+          <p>Selected for an industry incubation internship program at Dextris Pvt. Ltd., BTM Layout, Bengaluru.</p>
+        </div>
+      </div>
+
+      <!-- VTU Visited -->
+      <div class="gallery-card" data-cat="cultural" onclick="openLightbox(this)" data-aos="flip-left">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/vtu.jpeg" onerror="this.src='./assets/images/educat/college.jpg'" alt="VTU Campus Visit">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Cultural &amp; Academic Visit</span>
+          <h4>Visvesvaraya Technological University (VTU) Visit</h4>
+          <p>Memorable campus visit to VTU Belagavi, exploring university facilities and academic events.</p>
+        </div>
+      </div>
+
+      <!-- 6. Project Presentation -->
+      <div class="gallery-card" data-cat="speech" onclick="openLightbox(this)" data-aos="flip-left" data-aos-delay="200">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/presentation.jpeg" onerror="this.src='./assets/images/projects/P3-101.png'" alt="Project Presentation">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Speech &amp; Presentation</span>
+          <h4>Final Year Project &amp; Research Presentation</h4>
+          <p>Presenting our Lung Cancer Detection CT scan research and comparative ML findings to the evaluation panel.</p>
+        </div>
+      </div>
+
+      <!-- 7. Project Exhibition -->
+      <div class="gallery-card" data-cat="speech" onclick="openLightbox(this)" data-aos="flip-left">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/project.jpeg" onerror="this.src='./assets/images/projects/lung.png'" alt="Project Exhibition">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Speech &amp; Presentation</span>
+          <h4>Technical Project Exhibition</h4>
+          <p>Demonstrating live working models, architecture, and practical use cases to faculty and visitors at the project expo.</p>
+        </div>
+      </div>
+
+      <!-- 8. 2nd Semester Topper Award -->
+      <div class="gallery-card" data-cat="awards" onclick="openLightbox(this)" data-aos="flip-left" data-aos-delay="100">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/topper1.jpeg" onerror="this.src='./assets/images/educat/college.jpg'" alt="2nd Semester Topper Award">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Academic Award</span>
+          <h4>2nd Semester Topper Award</h4>
+          <p>Honored for securing top academic rank in the 2nd Semester B.E. Computer Science &amp; Engineering examinations.</p>
+        </div>
+      </div>
+
+      <!-- 9. Freshers' Day Speech about 1st Year Journey -->
+      <div class="gallery-card" data-cat="speech" onclick="openLightbox(this)" data-aos="flip-left" data-aos-delay="200">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/freshers_speech.jpeg" onerror="this.src='./assets/images/educat/college.jpg'" alt="Freshers Day Speech">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Speech &amp; Presentation • 1st Year</span>
+          <h4>Freshers' Day Speech — My 1st Year Journey</h4>
+          <p>Delivered a stage speech sharing my first-year engineering experiences, learnings, and welcome message to juniors.</p>
+        </div>
+      </div>
+
+      <!-- 10. Gandhi Photo (Primary Karnataka Rajyotsava) -->
+      <div class="gallery-card" data-cat="cultural" onclick="openLightbox(this)" data-aos="flip-left">
+        <div class="g-img-wrap">
+          <img src="../assets/images/gallery/gandhi.jpeg" onerror="this.src='./assets/images/educat/school.jpg'" alt="Mahatma Gandhi Fancy Dress - Karnataka Rajyotsava">
+          <span class="zoom-hint" title="View Full Image"><i class="fas fa-eye"></i></span>
+        </div>
+        <div class="gallery-caption">
+          <span>Cultural Activity • Primary School</span>
+          <h4>Mahatma Gandhi Role — Karnataka Rajyotsava</h4>
+          <p>Dressed as Mahatma Gandhi during primary school Karnataka Rajyotsava celebrations, sparking my early confidence on stage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ==================== HABITS & PERSONAL INTERESTS ==================== -->
+  <section class="section-wrap" id="habits" data-aos="fade-up">
+    <div class="section-header">
+      <h2 class="section-heading"><i class="fas fa-star"></i> Habits &amp; <span>Personal Interests</span></h2>
+      <p class="section-sub">The core interests, leadership strengths, and daily habits that shape my work ethic and personality.</p>
+    </div>
+
+    <!-- Personal Interests Sub-Heading -->
+    <h3 class="sub-category-title"><i class="fas fa-compass"></i> Personal Interests &amp; Strengths</h3>
+    <div class="habits-grid" style="margin-bottom: 3rem;">
+      <div class="habit-card" data-aos="fade-up">
+        <div class="habit-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <h3>Presentations &amp; Teaching</h3>
+        <p>Passionate about stage presentations, simplifying complex technical topics, and teaching programming and analytics concepts to peers.</p>
+      </div>
+
+      <div class="habit-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="habit-icon"><i class="fas fa-users-cog"></i></div>
+        <h3>Leadership &amp; Time Management</h3>
+        <p>Taking initiative in team projects and college events while balancing tight deadlines, daily study schedules, and deliverables.</p>
+      </div>
+
+      <div class="habit-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="habit-icon"><i class="fas fa-music"></i></div>
+        <h3>Singing &amp; Listening to Music</h3>
+        <p>Enjoy singing songs and listening to music to stay creative, refreshed, and focused outside technical work.</p>
+      </div>
+    </div>
+
+    <!-- Daily Habits & Hobbies Sub-Heading -->
+    <h3 class="sub-category-title"><i class="fas fa-sync-alt"></i> Daily Habits &amp; Hobbies</h3>
+    <div class="habits-grid">
+      <div class="habit-card" data-aos="fade-up">
+        <div class="habit-icon"><i class="fas fa-book-reader"></i></div>
+        <h3>Reading &amp; Revising Analytics</h3>
+        <p>Dedicated daily habit of reading and revising core Data Analyst subjects including SQL, Python, Power BI, and Excel.</p>
+      </div>
+
+      <div class="habit-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="habit-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Self-Learning &amp; Coding</h3>
+        <p>Continuously exploring new programming concepts independently and reinforcing knowledge by teaching and building projects.</p>
+      </div>
+
+      <div class="habit-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="habit-icon"><i class="fas fa-baseball-ball"></i></div>
+        <h3>Playing Cricket</h3>
+        <p>Love playing cricket to stay physically active, build team spirit, and sharpen strategic thinking on the field.</p>
+      </div>
+
+      <div class="habit-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="habit-icon"><i class="fas fa-film"></i></div>
+        <h3>Watching Horror Movies</h3>
+        <p>Enjoy unwinding with suspenseful horror movies and thrilling storytelling during leisure time.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Full-Screen Lightbox Modal with Prev/Next & Close Icons -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <h3 id="lbTitle">Photo Title</h3>
+        <button type="button" class="lightbox-close" onclick="closeLightbox()" title="Close" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lb-arrow prev" onclick="stepLightbox(-1)" aria-label="Previous Photo">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <img id="lbImg" src="" alt="Full View">
+        <button type="button" class="lb-arrow next" onclick="stepLightbox(1)" aria-label="Next Photo">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <p class="lightbox-desc" id="lbDesc"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Crafted by <span>Aftab Yaragatti</span> &bull; <a href="index.html">Portfolio Home</a> &bull; <a href="project/project_index.html">Projects</a> &bull; <a href="experience/experience_index.html">Certificates</a></p>
+  </footer>
+
+  <!-- Complete Working AOS JS & Custom Script -->
+  <script src="https://unpkg.com"></script>
+  <script src="./aftab_script.js"></script>
+</body>
+</html>

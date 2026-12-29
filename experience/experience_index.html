@@ -1,254 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./style.css">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link id='favicon' rel="shortcut icon" href="/assets/images/favicon.png" type="image/x-png">
-
-    <title>Experience | Portfolio Aftab</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Experience &amp; Role Breakdown | Aftab Yaragatti</title>
+  <link id="favicon" rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-png">
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <link rel="stylesheet" href="./experience_style.css">
 </head>
-<body oncontextmenu="return false">
+<body>
 
+<section class="exp-page" id="experience-details">
+  <!-- Top Navigation / Back to Home -->
+  <div class="top-bar">
+    <button type="button" class="back-btn" onclick="window.location.href='../index.html#experience'">
+      <i class="fas fa-arrow-left"></i>
+      <span>Back to Home</span>
+    </button>
+  </div>
 
+  <!-- Main Heading -->
+  <h1 class="heading"><i class="fas fa-briefcase"></i> Work <span>Experience</span></h1>
+  <p class="quote">Click "View More Details" on any role to explore responsibilities, targets achieved, skills learned, and work environment.</p>
 
-<!-- experience section starts -->
-<section class="experience" id="experience">
+  <!-- Filter Tabs -->
+  <div class="filter-bar">
+    <button type="button" class="filter-btn active" onclick="filterRoles('all', this)">All Experience</button>
+    <button type="button" class="filter-btn" onclick="filterRoles('tech', this)">Technical</button>
+    <button type="button" class="filter-btn" onclick="filterRoles('non-tech', this)">Non-Technical</button>
+  </div>
 
-  <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
+  <!-- Experience Cards Grid -->
+  <div class="box-container">
 
-  <div class="timeline">
+    <!-- Role 1: Self-Learning & Practice (Nov 2026 – Present) -->
+    <div class="box" data-category="tech">
+      <div class="card-top">
+        <span class="exp-tag tech">Technical Upskilling</span>
+        <span class="exp-date"><i class="far fa-calendar-alt"></i> Nov 2026 – Present</span>
+      </div>
 
-    <div class="container right">
       <div class="content">
-        <div class="tag">
-          <h2>Data Analytics Internship</h2>
+        <div class="role-header">
+          <div class="role-icon"><i class="fas fa-laptop-code"></i></div>
+          <div>
+            <h3>Data Analytics Practitioner (Independent)</h3>
+            <h4>Self-Directed Learning &amp; Portfolio Development</h4>
+            <p class="exp-location"><i class="fas fa-map-marker-alt"></i>Belagavi Karnataka, India (Open to Relocation)</p>
+          </div>
         </div>
-        <div class="desc">
-            <h3>Python with Data Analytics | Internship</h3>
-            <p>January 2026 - May 2026</p>
+        <p class="summary">Actively revising core Data Analytics concepts and practicing daily SQL problem-solving, Python data manipulation, and Power BI dashboarding while seeking full-time roles.</p>
+      </div>
 
-            <div class="cert-btn">
-              <button class="btn openModal" data-modal="modal11"><i class="fas fa-eye"></i> View Certificate</button>
-            </div>
-
-        </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openRoleModal('self-learning')">
+          <i class="fas fa-folder-open"></i> View More Details
+        </button>
       </div>
     </div>
 
-    <div class="container left">
+    <!-- Role 2: Radical Minds (Jun 2026 – Oct 2026) -->
+    <div class="box" data-category="non-tech">
+      <div class="card-top">
+        <span class="exp-tag non-tech">Non-Technical Experience</span>
+        <span class="exp-date"><i class="far fa-calendar-alt"></i> Jun 2026 – Oct 2026</span>
+      </div>
+
       <div class="content">
-        <div class="tag">
-          <h2>SimpliLearn-Skillup</h2>
+        <div class="role-header">
+          <div class="role-icon"><i class="fas fa-headset"></i></div>
+          <div>
+            <h3>Associate / Apprentice Trainee</h3>
+            <h4>Radical Minds Pvt. Ltd. &bull; Process: Dr. Lal PathLabs (BPO)</h4>
+            <p class="exp-location"><i class="fas fa-map-marker-alt"></i> HSR Layout Sector 6 Bangalore / India (On-Site)</p>
+          </div>
         </div>
-        <div class="desc">
-            <h3>Data Structure & Algorithm | Course</h3>
-            <p>August 2025 - September 2025</p>
+        <p class="summary">Handled diagnostic patient queries for Dr. Lal PathLabs, maintaining accurate CRM documentation, SLA compliance, and clear customer communication.</p>
+      </div>
 
-            <div class="cert-btn">
-              <button class="btn openModal" data-modal="modal1"><i class="fas fa-eye"></i> View Certificate</button>
-            </div>
-
-        </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openRoleModal('radical-minds')">
+          <i class="fas fa-folder-open"></i> View More Details
+        </button>
       </div>
     </div>
 
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>Infosys Spring Board</h2>
-        </div>
-        <div class="desc">
-            <h3>Python | Course</h3>
-            <p>July 2025 - August 2025</p>
-
-            <div class="cert-btn">
-              <button class="btn openModal" data-modal="modal2"><i class="fas fa-eye"></i> View Certificate</button>
-            </div>
-
-        </div>
+    <!-- Role 3: QSpiders (Jan 2026 – Jun 2026) -->
+    <div class="box" data-category="tech">
+      <div class="card-top">
+        <span class="exp-tag tech">Technical Experience</span>
+        <span class="exp-date"><i class="far fa-calendar-alt"></i> Jan 2026 – Jun 2026</span>
       </div>
-    </div>
 
-    <div class="container left">
       <div class="content">
-        <div class="tag">
-          <h2>Placemantra</h2>
+        <div class="role-header">
+          <div class="role-icon"><i class="fas fa-chart-bar"></i></div>
+          <div>
+            <h3>Data Analyst Intern</h3>
+            <h4>QSpiders &bull; Data Analytics &amp; Business Intelligence</h4>
+            <p class="exp-location"><i class="fas fa-map-marker-alt"></i>Basavanagudi Bangalore, Karnataka</p>
+          </div>
         </div>
-        <div class="desc">
-            <h3>Machine Learning | Internship</h3>
-            <p>March 2025 - May 2025</p>
-
-            <div class="cert-btn">
-              <button class="btn openModal" data-modal="modal3"><i class="fas fa-eye"></i> View Certificate</button>
-            </div>
-
-        </div>
+        <p class="summary">Performed SQL querying, Python data cleaning, exploratory data analysis, and built interactive Power BI KPI dashboards for business reporting.</p>
       </div>
-    </div>
 
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>NoviTech</h2>
-        </div>
-        <div class="desc">
-            <h3>Artificial Intelligence | Master Class</h3>
-            <p>February 2025 - March 2025</p>
-
-            <div class="cert-btn">
-              <button class="btn openModal" data-modal="modal4"><i class="fas fa-eye"></i> View Certificate</button>
-            </div>
-
-        </div>
-      </div>
-    </div>
-
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>Unified Mentor</h2>
-        </div>
-        <div class="desc">
-            <h3>Front-End Web Development | Internship</h3>
-            <p>September 2024 - October 2024</p>
-
-            <div class="cert-btn">
-              <button class="btn openModal" data-modal="modal5"><i class="fas fa-eye"></i> View Certificate</button>
-            </div>
-
-        </div>
-      </div>
-    </div>
-
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>Infosys Spring Board</h2>
-        </div>
-        <div class="desc">
-            <h3>Database Management System | Course</h3>
-            <p>May 2024 - July 2024</p>
-
-            <div class="cert-btn">
-              <button class="btn openModal" data-modal="modal6"><i class="fas fa-eye"></i> View Certificate</button>
-            </div>
-
-        </div>
-      </div>
-    </div>
-
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>Infosys Spring Board</h2>
-        </div>
-        <div class="desc">
-            <h3>Java for Beginners | Course</h3>
-            <p>December 2023 - January 2024</p>
-
-            <div class="cert-btn">
-              <button class="btn openModal" data-modal="modal7"><i class="fas fa-eye"></i> View Certificate</button>
-            </div>
-
-        </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openRoleModal('qspiders')">
+          <i class="fas fa-folder-open"></i> View More Details
+        </button>
       </div>
     </div>
 
   </div>
-
 </section>
-<!-- experience section ends -->
 
-<!-- MODAL 1 -->
-<div id="modal11" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="..\experience\certificates\Internship.jpeg" class="modal-img",height="5px">
-    <h3>Python with Data Analytics Certificate</h3>
-    <p>Gained Strong Foundations in Data Analytics by learning Python, SQL, PowerBI, Numpy, Pandas, Matplotlib and Seaborn.</p>
+<!-- Full Experience Details Modal -->
+<div class="role-modal" id="roleModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <span class="modal-badge" id="mCategory">Category</span>
+        <h2 id="mRoleTitle">Role Title</h2>
+        <p class="modal-company" id="mCompany">Company Name</p>
+      </div>
+      <button type="button" class="close-btn" onclick="closeRoleModal()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="meta-grid">
+        <div class="meta-item">
+          <h4><i class="far fa-calendar-alt"></i> Duration</h4>
+          <p id="mDuration"></p>
+        </div>
+        <div class="meta-item">
+          <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+          <p id="mLocation"></p>
+        </div>
+        <div class="meta-item">
+          <h4><i class="fas fa-wallet"></i> Stipend / Compensation</h4>
+          <p id="mStipend"></p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <h3><i class="fas fa-tasks"></i> What I Actually Worked On</h3>
+        <ul id="mWorkDone"></ul>
+      </div>
+
+      <div class="detail-block">
+        <h3><i class="fas fa-trophy"></i> Targets &amp; Key Achievements</h3>
+        <ul id="mAchievements"></ul>
+      </div>
+
+      <div class="detail-block">
+        <h3><i class="fas fa-lightbulb"></i> Skills Learned &amp; Practiced</h3>
+        <div class="modal-skills" id="mSkills"></div>
+      </div>
+
+      <div class="detail-block">
+        <h3><i class="fas fa-building"></i> Work Environment &amp; Culture</h3>
+        <p id="mEnvironment"></p>
+      </div>
+
+      <div class="exit-banner">
+        <h3 id="mReasonHeading"><i class="fas fa-sign-out-alt"></i> Reason for Leaving</h3>
+        <p id="mReason"></p>
+      </div>
+    </div>
   </div>
-</div>
-<!-- MODAL 1 -->
-<div id="modal1" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="..\experience\certificates\DSA.jpg" class="modal-img">
-    <h3>Data Structure & Algorithm Certificate</h3>
-    <p>Gained strong understanding of core data structures such as arrays, linked lists, stacks, queues, trees, graphs, and hash maps. Learned algorithmic techniques including sorting, searching, recursion, dynamic programming, and greedy methods. Focused on writing optimized, efficient code and improving problem-solving skills.</p>
-  </div>
-</div>
-<!-- MODAL 2 -->
-<div id="modal2" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="..\experience\certificates\Python.jpg" class="modal-img">
-    <h3>Python Certificate</h3>
-    <p>Developed strong foundations in Python syntax, functions, OOP, file handling, and error management. Worked with key libraries like NumPy, Pandas, and Matplotlib. Built small automation scripts and data processing workflows with clean and efficient Python code.</p>
-  </div>
-</div>
-<!-- MODAL 3 -->
-<div id="modal3" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="..\experience\certificates\ML.jpg" class="modal-img">
-    <h3>Machine Learning Certificate</h3>
-    <p>Learned to build responsive, user-friendly interfaces using HTML, CSS, and JavaScript. Worked with modern UI design principles, animations, and form handling. Developed multiple projects showcasing layouts, components, and interactive web pages optimized for performance.</p>
-  </div>
-</div>
-<!-- MODAL 4 -->
-<div id="modal4" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="..\experience\certificates\AI.jpg" class="modal-img">
-    <h3>Artificial Intelligence Certificate</h3>
-    <p>Explored fundamentals of AI, intelligent systems, search algorithms, NLP basics, and neural network concepts. Understood how AI models learn, predict, and automate tasks. Worked on implementing simple AI models and understanding their real-world applications.</p>
-  </div>
-</div>
-<!-- MODAL 5 -->
-<div id="modal5" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="..\experience\certificates\Web.jpg" class="modal-img">
-    <h3>Frontend-Web Development Certificate</h3>
-    <p>Learned to build responsive, user-friendly interfaces using HTML, CSS, and JavaScript. Worked with modern UI design principles, animations, and form handling. Developed multiple projects showcasing layouts, components, and interactive web pages optimized for performance.</p>
-  </div>
-</div>
-<!-- MODAL 6 -->
-<div id="modal6" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="..\experience\certificates\DBMS.jpg" class="modal-img">
-    <h3>Database Management Certificate</h3>
-    <p>Gained understanding of relational database concepts, normalization, ER modeling, and SQL operations. Worked on writing optimized queries including joins, aggregations, subqueries, and constraints. Learned how to design, manage, and retrieve data efficiently in structured databases.</p>
-  </div>
-</div>
-<!-- MODAL 7 -->
-<div id="modal7" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="..\experience\certificates\Java.jpg" class="modal-img">
-    <h3>Java For Beginners Certificate</h3>
-    <p>Learned object-oriented programming concepts such as classes, objects, inheritance, polymorphism, and interfaces. Built console-based applications and practiced exception handling, collections, file handling, and multithreading. Gained hands-on experience in writing clean, structured Java programs.</p>
-  </div>
-</div>
- <div class="back-home-wrapper">
-  <a href="../index.html" class="back-home-btn">← Back to Home</a>
 </div>
 
-
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
-<!-- jquery cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- scroll reveal anim -->
-<script src="https://unpkg.com/scrollreveal"></script>
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
-
-<script src="./script.js"></script>
-
+<script src="./experience_script.js"></script>
 </body>
 </html>

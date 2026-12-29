@@ -1,0 +1,459 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0f0c29;
+  color: #fff;
+}
+
+/* Main Section */
+.achievements {
+  min-height: 100vh;
+  padding: 3rem 5% 6rem;
+  background: linear-gradient(to bottom, #57059e, #4a00e0);
+}
+
+/* Top Bar & Back to Home Button */
+.top-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 2rem;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2.2rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 22, 0.75);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.back-btn:hover {
+  background: rgba(0, 0, 22, 0.95);
+  border-color: rgb(255, 230, 0);
+  color: rgb(255, 230, 0);
+  transform: translateX(-4px);
+}
+
+.back-btn i {
+  transition: transform 0.3s ease;
+}
+
+.back-btn:hover i {
+  transform: translateX(-4px);
+}
+
+/* Main Heading */
+.achievements .heading {
+  text-align: center;
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.achievements .heading i,
+.achievements .heading span {
+  color: rgb(255, 230, 0);
+}
+
+.achievements .quote {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #e5e7eb;
+  margin-top: 0.8rem;
+  margin-bottom: 4rem;
+}
+
+/* Stage Wrapper (Engineering / PUC / SSLC) */
+.stage-section {
+  background: rgba(0, 0, 22, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.4rem;
+  padding: 2.6rem;
+  margin-bottom: 3.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.stage-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.6rem;
+  margin-bottom: 2.2rem;
+  border-bottom: 2px solid rgba(255, 230, 0, 0.35);
+}
+
+.stage-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255, 230, 0, 0.15);
+  border: 1px solid rgba(255, 230, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stage-icon i {
+  font-size: 2.4rem;
+  color: rgb(255, 230, 0);
+}
+
+.stage-header h2 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.stage-header h2 span {
+  color: rgb(255, 230, 0);
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+
+.stage-header p {
+  font-size: 1.4rem;
+  color: #d1d5db;
+  margin-top: 0.2rem;
+}
+
+/* Cards Grid */
+.achievements .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.2rem;
+}
+
+/* Individual Card */
+.achievements .box {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(0, 0, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.2rem;
+  padding: 2.2rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Light Sweep Animation on Hover */
+.achievements .box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.13),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+}
+
+.achievements .box:hover::before {
+  left: 145%;
+}
+
+.achievements .box:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 230, 0, 0.65);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45),
+              0 0 18px rgba(158, 161, 246, 0.45);
+}
+
+/* Category Badges */
+.achievements .box .badge {
+  align-self: flex-start;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0.35rem 1.1rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.4rem;
+}
+
+.badge.academic {
+  background: rgba(255, 230, 0, 0.15);
+  color: rgb(255, 230, 0);
+  border: 1px solid rgba(255, 230, 0, 0.45);
+}
+
+.badge.technical {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.badge.cultural {
+  background: rgba(236, 72, 153, 0.18);
+  color: #f472b6;
+  border: 1px solid rgba(236, 72, 153, 0.45);
+}
+
+/* Card Icon */
+.achievements .box .icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(87, 5, 158, 0.35);
+  border: 1px solid rgba(158, 161, 246, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.4rem;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.achievements .box:hover .icon-wrap {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.achievements .box .icon-wrap i {
+  font-size: 2.3rem;
+  color: rgb(255, 230, 0);
+}
+
+/* Card Typography */
+.achievements .box h3 {
+  font-size: 1.95rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+  transition: color 0.3s ease;
+}
+
+.achievements .box:hover h3 {
+  color: rgb(255, 230, 0);
+}
+
+.achievements .box .org {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #a5b4fc;
+  margin-bottom: 1rem;
+}
+
+.achievements .box .desc {
+  font-size: 1.4rem;
+  color: #d1d5db;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* Card Footer */
+.achievements .box .card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.achievements .box .year {
+  font-size: 1.35rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.achievements .box .year i {
+  color: rgb(255, 230, 0);
+  margin-right: 0.4rem;
+}
+
+.achievements .box .cert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.6rem;
+  border: none;
+  background: #2506ad;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.achievements .box .cert-btn:hover {
+  background: rgb(255, 230, 0);
+  color: #000016;
+  transform: scale(1.04);
+}
+
+/* Certificate Popup Modal */
+.cert-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 15, 0.85);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.cert-modal.active {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Replace your existing .modal-content, .modal-body, and .modal-body img with this */
+.modal-content {
+  background: #0b0b22;
+  border: 1px solid rgba(255, 230, 0, 0.5);
+  border-radius: 1.2rem;
+  width: fit-content;
+  max-width: 90vw;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.modal-body {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050510;
+}
+
+.modal-body img {
+  display: block;
+  max-width: 88vw;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  border: none;
+}
+
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  background: rgba(87, 5, 158, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h3 {
+  font-size: 1.8rem;
+  color: rgb(255, 230, 0);
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+  color: rgb(255, 230, 0);
+  transform: rotate(90deg);
+}
+
+.fallback-msg {
+  display: none;
+  padding: 3rem 1.5rem;
+  color: #d1d5db;
+  font-size: 1.5rem;
+  line-height: 1.7;
+}
+
+.fallback-msg i {
+  font-size: 4rem;
+  color: rgb(255, 230, 0);
+  margin-bottom: 1rem;
+}
+
+.fallback-msg code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  color: rgb(255, 230, 0);
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 600px) {
+  .achievements {
+    padding: 2rem 3% 4rem;
+  }
+  .achievements .heading {
+    font-size: 2.6rem;
+  }
+  .stage-section {
+    padding: 1.6rem;
+  }
+  .stage-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .stage-header h2 {
+    font-size: 2rem;
+  }
+  .achievements .box-container {
+    grid-template-columns: 1fr;
+  }
+  .achievements .box .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .achievements .box .cert-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

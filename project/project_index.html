@@ -1,113 +1,511 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Projects | Portfolio Aftab</title>
-<link rel="stylesheet" href="./style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Aftab Yaragatti</title>
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Favicon -->
+  <link id='favicon' rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-png">
+    
+  <link rel="stylesheet" href="./project_style.css">
 </head>
 <body>
 
-<section class="work" id="work">
-  <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
+<section class="projects-page" id="projects">
+  <div class="top-bar">
+    <button type="button" class="back-btn" onclick="window.location.href='../index.html#work'">
+      <i class="fas fa-arrow-left"></i>
+      <span>Back to Home</span>
+    </button>
+  </div>
+
+  <h1 class="heading"><i class="fas fa-laptop-code"></i> Featured <span>Projects</span></h1>
+  <p class="quote">Project overviews, live outputs, demo videos, and technical case studies.</p>
+
+  <!-- Filter Tabs -->
+  <div class="filter-bar">
+    <button type="button" class="filter-btn active" onclick="filterProjects('all', this)">All Projects (15)</button>
+    <button type="button" class="filter-btn" onclick="filterProjects('analytics', this)">Data Analytics</button>
+    <button type="button" class="filter-btn" onclick="filterProjects('powerbi', this)">Power BI</button>
+    <button type="button" class="filter-btn" onclick="filterProjects('excel', this)">Excel</button>
+    <button type="button" class="filter-btn" onclick="filterProjects('ml', this)">AI &amp; ML</button>
+    <button type="button" class="filter-btn" onclick="filterProjects('web', this)">Frontend Web</button>
+  </div>
+
   <div class="box-container">
-    <!-- Project 1 -->
-    <div class="box tilt">
-      <img src="../project/output/P1-101.png" alt="Portfolio Project">
-      <div class="tag"><h3>Portfolio Website</h3></div>
-      <div class="desc">
-        <p>Fully responsive portfolio website with modern UI and interactive elements using HTML, CSS, JS.</p>
-        <div class="btns">
-          <button class="btn openModal" data-modal="modal1"><i class="fas fa-eye"></i> View</button>
-          <a href="https://github.com/AftabYaragatti/Interactive-Portfolio-Website" target="_blank" class="btn">Code <i class="fas fa-code"></i></a>
-        </div>
+
+    <!-- 15. Customer Support Analysis Using Excel (Dec 2026) -->
+    <div class="box" data-category="excel">
+      <div class="card-top">
+        <span class="project-tag ml">Excel Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i>Dec 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P15-105.png" alt="Customer Excel">
+      </div>
+      <div class="content">
+        <h3>Customer Support Analysis - Excel</h3>
+        <p>Interactive Excel dashboard evaluating support ticket volumes, average resolution times, SLA compliance, agent productivity, and CSAT scores using Pivot Tables and slicers.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('customerExcel')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P15-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Excel_Projects/blob/main/Customer_Support_Dashboard_Excel.xlsx" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
       </div>
     </div>
 
-    <!-- Project 2 -->
-    <div class="box tilt">
-      <img src="../project/output/P2-101.jpg" alt="Lung Cancer Project">
-      <div class="tag"><h3>Lung Cancer Detection using CT Image Processing</h3></div>
-      <div class="desc">
-        <p>Deep learning project using CNN+ResNet+Naive Bayes for lung cancer detection with responsive frontend.</p>
-        <div class="btns">
-          <button class="btn openModal" data-modal="modal2"><i class="fas fa-eye"></i> View</button>
-          <a href="https://github.com/AftabYaragatti/Lung-Cancer-Detection-Using-CT-ImageProcessing---MachineLearning" target="_blank" class="btn">Code <i class="fas fa-code"></i></a>
-        </div>
+    <!-- 14. Bank Transaction Analysis Using Excel (Dec 2026) -->
+    <div class="box" data-category="excel">
+      <div class="card-top">
+        <span class="project-tag ml">Excel Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i>Dec 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P13-105.png" alt="Bank Analysis Excel">
+      </div>
+      <div class="content">
+        <h3>Bank Transaction Analysis - Excel</h3>
+        <p>Interactive Excel dashboard categorizing credit and debit transactions, branch volumes, payment modes, and monthly cashflow trends using Pivot Tables and slicers.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('bankExcel')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P13-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Excel_Projects/blob/main/Bank_Transaction_Dashboard_Excel.xlsx" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
       </div>
     </div>
 
-    <!-- Project 3 -->
-    <div class="box tilt">
-      <img src="../project/output/P3-101.png" alt="Mobile Sales Dashboard">
-      <div class="tag"><h3>Interactive Mobile Sales Dashboard</h3></div>
-      <div class="desc">
-        <p>Fully responsive mobile sales dashboard with real-time data visualization and interactive charts.</p>
-        <div class="btns">
-          <button class="btn openModal" data-modal="modal3"><i class="fas fa-eye"></i> View</button>
-          <a href="https://github.com/AftabYaragatti/PowerBI_Projects/tree/main/Mobile_Sales_Dashboard" target="_blank" class="btn">Code <i class="fas fa-code"></i></a>
-        </div>
+    <!-- 13. Sales Analysis Using Excel (Nov 2026) -->
+    <div class="box" data-category="excel">
+      <div class="card-top">
+        <span class="project-tag ml">Excel Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i>Nov 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P12-108.png" alt="Excel Analysis">
+      </div>
+      <div class="content">
+        <h3>Sales Analysis - Excel</h3>
+        <p>Interactive Excel sales report analyzing regional revenue, product category performance, discount impacts, and monthly sales trends using Pivot Tables and slicers.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('salesExcel')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P12-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Excel_Projects/blob/main/Sales_Dashboard_Excel.xlsx" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
       </div>
     </div>
+
+    <!-- 12. Team Performance Analysis Using Excel (Nov 2026) -->
+    <div class="box" data-category="excel">
+      <div class="card-top">
+        <span class="project-tag ml">Excel Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i>Nov 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P14-106.png" alt="Team Excel">
+      </div>
+      <div class="content">
+        <h3>Team Performance Analysis - Excel</h3>
+        <p>Interactive Excel dashboard tracking individual and team target achievement, productivity metrics, quality scores, and monthly performance trends using Pivot Tables and slicers.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('teamExcel')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P14-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Excel_Projects/blob/main/Team_Performance_Dashboard.xlsx" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 11. HR Sales Dashboard Using PowerBI (May 2026) -->
+    <div class="box" data-category="powerbi">
+      <div class="card-top">
+        <span class="project-tag ml">Power BI</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i>May 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P11-101.png" alt="HR Sales Dashboard">
+      </div>
+      <div class="content">
+        <h3>HR Sales Dashboard</h3>
+        <p>Interactive Power BI dashboard analyzing employee headcount, attrition trends, department performance, and sales team revenue using Pivot Tables and slicers.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('hrvis')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P11-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/PowerBI_Projects/blob/main/HR_Data_Analysis_Dashboard/" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+
+    <!-- 10. Data Visualization for Mobile Sales Dashboard (Apr 2026) -->
+    <div class="box" data-category="analytics">
+      <div class="card-top">
+        <span class="project-tag analytics">Matplotlib Mini Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Apr 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P10-109.png" alt="Data Visualization for Mobile Sales Dashboard">
+      </div>
+      <div class="content">
+        <h3>Data Visualization for Mobile Sales Dashboard Using Matplotlib</h3>
+        <p>Visual analytics exploration of mobile sales trends, brand share, and regional KPIs using Python and Matplotlib charts.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('mobileViz')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P10-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Python-Libraries/blob/main/Matplotlib_Project_2_Mobile_Sales_Dashbord.ipynb" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 9. Interactive Mobile Sales Dashboard (Mar 2026) -->
+    <div class="box" data-category="powerbi">
+      <div class="card-top">
+        <span class="project-tag analytics">Power BI</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Mar 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P9-101.png" alt="Mobile Sales Dashboard">
+      </div>
+      <div class="content">
+        <h3>Interactive Mobile Sales Dashboard</h3>
+        <p>End-to-end BI dashboard tracking monthly revenue, MTD/YOY growth, regional trends, and customer payment insights.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('salesDash')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P9-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/PowerBI_Projects/tree/main/Mobile_Sales_Dashboard" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 8. Matplotlib Mini Project - IPL Dataset Visualization (Mar 2026) -->
+    <div class="box" data-category="analytics">
+      <div class="card-top">
+        <span class="project-tag mini">Matplotlib Mini Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Mar 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P8-106.png" alt="IPL Dataset Visualization">
+      </div>
+      <div class="content">
+        <h3>IPL Dataset Visualization (2008–2024)</h3>
+        <p>Visual analysis of IPL match wins, top run-scorers, toss impact, and season trends built using Matplotlib charts.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('iplViz')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P8-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Python-Libraries/blob/main/Matplotlib_Project_1_IPL_DataSet_Visualization.ipynb" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 7. QSpiders Data Creation using Python, NumPy & Pandas (Mar 2026) -->
+    <div class="box" data-category="analytics">
+      <div class="card-top">
+        <span class="project-tag mini">Pandas Mini Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Mar 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P7-106.png" alt="QSpiders Data Creation">
+      </div>
+      <div class="content">
+        <h3>QSpiders Synthetic Dataset Creation</h3>
+        <p>Generated structured multi-table training and placement datasets using Python, NumPy random distributions, and Pandas.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('qspidersData')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P7-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Python-Libraries/blob/main/Pandas_Project_3_Data_Creation_QSPIDERS_DATASET.ipynb" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 6. Data Cleaning - IPL Dataset 2008-2024 (Mar 2026) -->
+    <div class="box" data-category="analytics">
+      <div class="card-top">
+        <span class="project-tag mini">Pandas Mini Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Mar 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P6-106.png" alt="IPL Dataset Data Cleaning">
+      </div>
+      <div class="content">
+        <h3>IPL Dataset Cleaning (2008–2024)</h3>
+        <p>Standardized team names, handled null values, fixed date formats, and deduplicated 16+ seasons of IPL match records.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('iplClean')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P6-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Python-Libraries/blob/main/Pandas_Project_2_Data_Cleaning_IPL_Dataset.ipynb" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 5. Pandas Mini Project - Amazon Fires Data Cleaning (Mar 2026) -->
+    <div class="box" data-category="analytics">
+      <div class="card-top">
+        <span class="project-tag mini">Pandas Mini Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Mar 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P5-107.png" alt="Amazon Fires Data Cleaning">
+      </div>
+      <div class="content">
+        <h3>Amazon Forest Fires Data Cleaning</h3>
+        <p>Cleaned and preprocessed Brazilian Amazon wildfire records using Pandas to prepare accurate state-wise and yearly aggregations.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('amazonFires')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P5-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Python-Libraries/blob/main/Pandas_Project_1_Data_Cleaning_Amazon_Fires.ipynb" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. NumPy Mini Project - Employee Data Creation (Feb 2026) -->
+    <div class="box" data-category="analytics">
+      <div class="card-top">
+        <span class="project-tag mini">NumPy Mini Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Feb 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P4-106.png"  alt="Employee Data Creation">
+      </div>
+      <div class="content">
+        <h3>Employee Data Creation - NumPy</h3>
+        <p>Generated structured numerical Employee datasets including employee IDs, age, experience years, salaries, and performance scores using vectorized NumPy arrays.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('employeeData')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P4-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Python-Libraries/blob/main/Numpy_Project_2_Data_Creation_Employee_Data.ipynb" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. NumPy Mini Project - Student Data Creation (Feb 2026) -->
+    <div class="box" data-category="analytics">
+      <div class="card-top">
+        <span class="project-tag mini">NumPy Mini Project</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Feb 2026</span>
+      </div>
+      <div class="img-box">
+        <img src="../project/output/P3-107.png" alt="Student Data Creation">
+      </div>
+      <div class="content">
+        <h3>Student Data Creation - NumPy</h3>
+        <p>Generated synthetic academic student records, subject marks, and attendance matrices using vectorized NumPy operations.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('studentData')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="../project/output/P3-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Python-Libraries/blob/main/Numpy_Project_1_Data_Creation_Students_Data.ipynb" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 2. Lung Cancer Detection (Aug 2025 – Dec 2025) -->
+    <div class="box" data-category="ml">
+      <div class="card-top">
+        <span class="project-tag ml">Machine Learning &amp; AI</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> Aug 2025 – Dec 2025</span>
+      </div>
+      <div class="img-box">
+        <img src="../assets/images/projects/lung.png" alt="CT Scan Classifier">
+      </div>
+      <div class="content">
+        <h3>Lung Cancer Detection Using CT Scans</h3>
+        <p>Medical CT image classification comparing CNN, ResNet, and Naive Bayes models with an interactive prediction dashboard.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('ctScan')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="output/P2-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Lung-Cancer-Detection-Using-CT-ImageProcessing---MachineLearning" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. Interactive Portfolio Website (May 2025 – Jul 2025) -->
+    <div class="box" data-category="web">
+      <div class="card-top">
+        <span class="project-tag web">Frontend Web</span>
+        <span class="project-date"><i class="far fa-calendar-alt"></i> May 2025 – Jul 2025</span>
+      </div>
+      <div class="img-box">
+        <img src="../assets/images/projects/portfolio1.png" alt="Portfolio Website">
+      </div>
+      <div class="content">
+        <h3>Interactive Portfolio Website</h3>
+        <p>Responsive personal portfolio featuring interactive project modals, skill grids, and certificate viewers.</p>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="details-btn" onclick="openProjectModal('webSite')">
+          <i class="fas fa-folder-open"></i> View Full Details
+        </button>
+        <a href="output/P1-View.html" target="_blank" class="mini-btn output">
+          <i class="fas fa-eye"></i> Output
+        </a>
+        <a href="https://github.com/AftabYaragatti/Interactive-Portfolio-Website" target="_blank" class="mini-btn code">
+          <i class="fas fa-code"></i> Code
+        </a>
+      </div>
+    </div>
+
+
   </div>
 </section>
 
-<!-- MODAL 1 -->
-<div id="modal1" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="../project/output/P1-101.png" class="modal-img">
-    <h3>Portfolio Website</h3>
-    <p>A complete responsive portfolio built with animations, smooth UI, skill showcase, and project architecture.</p>
-    <div class="modal-buttons">
-      <a href="C:\Users\User\OneDrive\Desktop\Projects\Interactive-Portfolio-Website\project\output\P1-View.html" target="_blank" class="btn"><i class="fas fa-eye"></i> View Output</a>
-      <a href="https://github.com/AftabYaragatti/Interactive-Portfolio-Website" target="_blank" class="btn">View Code</a>
+<!-- Case Study Modal (Skills appear ONLY here) -->
+<div class="project-modal" id="projectModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <span class="modal-badge" id="mCategory">Category</span>
+        <h2 id="mTitle">Project Title</h2>
+      </div>
+      <button type="button" class="close-btn" onclick="closeProjectModal()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-actions">
+        <a id="mVideoLink" href="#" target="_blank" class="action-btn video-btn">
+          <i class="fas fa-play-circle"></i> Demo Video
+        </a>
+        <a id="mOutputLink" href="#" target="_blank" class="action-btn output-btn">
+          <i class="fas fa-images"></i> View Output
+        </a>
+        <a id="mCodeLink" href="#" target="_blank" class="action-btn code-btn">
+          <i class="fab fa-github"></i> View Code
+        </a>
+      </div>
+
+      <div class="modal-preview">
+        <img id="mImage" src="" alt="Preview">
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <h4><i class="far fa-calendar-alt"></i> Duration</h4>
+          <p id="mDuration"></p>
+        </div>
+        <div class="meta-item">
+          <h4><i class="fas fa-user-check"></i> Contribution</h4>
+          <p id="mContribution"></p>
+        </div>
+        <div class="meta-item">
+          <h4><i class="fas fa-chalkboard-teacher"></i> Mentor</h4>
+          <p id="mMentor"></p>
+        </div>
+      </div>
+
+      <!-- Skills & Tech Stack Section (Only in Full Details) -->
+      <div class="detail-block">
+        <h3><i class="fas fa-tools"></i> Skills &amp; Technologies Used</h3>
+        <div class="modal-skills" id="mSkills"></div>
+      </div>
+
+      <div class="detail-block">
+        <h3><i class="fas fa-bullseye"></i> Overview</h3>
+        <p id="mOverview"></p>
+      </div>
+
+      <div class="two-col-details">
+        <div class="detail-block challenge-box">
+          <h3><i class="fas fa-exclamation-triangle"></i> Challenges</h3>
+          <ul id="mChallenges"></ul>
+        </div>
+        <div class="detail-block solution-box">
+          <h3><i class="fas fa-check-circle"></i> Solutions</h3>
+          <ul id="mSolutions"></ul>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <h3><i class="fas fa-chart-bar"></i> Outcomes</h3>
+        <ul id="mOutcomes"></ul>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL 2 -->
-<div id="modal2" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="../project/output/P2-101.jpg" class="modal-img">
-    <h3>Lung Cancer Detection using CT Image Processing</h3>
-    <p>Deep learning model using CNN+ResNet+Naive Bayes for high-accuracy medical image classification.</p>
-    <div class="modal-buttons">
-      <a href="C:\Users\User\OneDrive\Desktop\Projects\Interactive-Portfolio-Website\project\output\P2-View.html" target="_blank" class="btn"><i class="fas fa-eye"></i> View Output</a>
-      <a href="https://github.com/AftabYaragatti/Lung-Cancer-Detection-Using-CT-ImageProcessing---MachineLearning" target="_blank" class="btn">View Code</a>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL 3 -->
-<div id="modal3" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <img src="../project/output/P3-101.png" class="modal-img">
-    <h3>Interactive Mobile Sales Dashboard</h3>
-    <p>Fully responsive mobile sales dashboard with real-time data visualization and interactive charts.</p>
-    <div class="modal-buttons">
-      <a href="C:\Users\User\OneDrive\Desktop\Projects\Interactive-Portfolio-Website\project\output\P3-View.html" target="_blank" class="btn"><i class="fas fa-eye"></i> View Output</a>
-      <a href="https://github.com/AftabYaragatti/PowerBI_Projects/tree/main/Mobile_Sales_Dashboard" target="_blank" class="btn">View Code</a>
-    </div>
-  </div>
-</div>
-
- <div class="back-home-wrapper">
-  <a href="../index.html" class="back-home-btn">← Back to Home</a>
-</div>
-
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
-<!-- jquery cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- scroll reveal anim -->
-<script src="https://unpkg.com/scrollreveal"></script>
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
-
-<script src="./script.js"></script>
+<script src="./project_script.js"></script>
 </body>
 </html>
